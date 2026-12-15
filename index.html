@@ -399,9 +399,11 @@
         text:"Sales by month with a month slicer and highlighted months, by payment method and country, plus a product table with images and sales growth vs the previous period.", label:"Hover tooltip", views:[["images/commercial-data.png","Data table"],["images/commercial-relations.png","Data model"]], link:"" },
       { img:"images/travel.png", img2:"images/travel-booking.png", title:"Travel Bookings Dashboard", tool:"Power BI", tools:"Power BI · Power Query",
         kpis:[["$6M","Revenue"],["2,000","Bookings"],["70.5%","Conversion"]],
-        text:"Revenue by month, package type, destination and country, top agents, payment methods, and a bookings page with status, cancellation and pending rates, with date, package and payment filters.", label:"Booking page", views:[["images/travel-data.png","Data table"],["images/travel-relations.png","Data model"]], link:"" }
-          ];
-    
+         text:"Revenue by month, package type, destination and country, top agents, payment methods, and a bookings page with status, cancellation and pending rates, with date, package and payment filters.", label:"Booking page", views:[["images/travel-data.png","Data table"],["images/travel-relations.png","Data model"]], link:"" },
+      { img:"images/aviation.png", img2:"", title:"Aviation Accident Analysis Dashboard", tool:"Tableau", tools:"Tableau",
+        kpis:[["62,994","Accidents"],["34,024","Fatalities"],["19.5%","Fatal rate"]],
+        text:"Aviation accidents from 1982 to 2007: yearly and monthly trends, fatal rate, purpose and phase of flight, weather (IMC vs VMC), aircraft make and damage, injuries and a state map, with investigation, purpose, weather and year filters.", views:[["images/aviation-model.png","Data model"],["images/aviation-trend.png","Accidents trend"],["images/aviation-fatal-rate.png","Fatal rate"],["images/aviation-months.png","By month"],["images/aviation-phase.png","Flight phase"],["images/aviation-weather.png","IMC vs VMC"],["images/aviation-purpose.png","Purpose"],["images/aviation-make.png","Aircraft make"],["images/aviation-damage.png","Damage"],["images/aviation-injuries.png","Injuries"],["images/aviation-states.png","By state"],["images/aviation-map.png","Map"]], link:"" }
+        ];
     /* المهارات */
     const skills = [
       { t:"Data & BI", c:"sky2", items:["Power BI","Tableau","Power Query","ETL & Data Transformation","Data Analytics & Interactive Visualization","Looker (learning)"] },
@@ -512,8 +514,7 @@
           <p class="mt-3 text-sm text-slate-300 flex-1">${p.text}</p>
           <div class="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
             ${p.img2 ? `<button onclick="openLb('${p.img2}')" class="text-sky2 hover:text-white">${p.label || "Phone view"}</button>` : ""}
-            ${(p.views || []).map(v => `<button onclick="openLb('${v[0]}')" class="text-sky2 hover:text-white">${v[1]}</button>`).join("")}
-            ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" class="text-sky2 hover:text-white">View live →</a>` : ""}
+            ${(p.views || []).map(v => `<button onclick="openLb('${v[0]}')" class="${p.views.length > 4 ? 'text-xs px-2.5 py-1 rounded-full border border-sky2/40 ' : ''}text-sky2 hover:text-white">${v[1]}</button>`).join("")}            ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" class="text-sky2 hover:text-white">View live →</a>` : ""}
           </div>
         </div>`).join("");
       fixImgs();
